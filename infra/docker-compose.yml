@@ -1,0 +1,30 @@
+﻿version: "3.9"
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: shoplite-postgres
+    environment:
+      POSTGRES_DB: shoplite
+      POSTGRES_USER: shoplite
+      POSTGRES_PASSWORD: shoplite
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mongo:
+    image: mongo:7.0
+    container_name: shoplite-mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: shoplite
+      MONGO_INITDB_ROOT_PASSWORD: shoplite
+    ports:
+      - "27017:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand(\"ping\")"]
+      interval: 5s
+      timeout: 5s
+      retries: 20

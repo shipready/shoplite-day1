@@ -1,0 +1,15 @@
+﻿# --- Postgres ---
+spring.datasource.url=jdbc:postgresql://localhost:5432/shoplite
+spring.datasource.username=shoplite
+spring.datasource.password=shoplite
+# optional but nice for dev:
+spring.jpa.hibernate.ddl-auto=none
+spring.jpa.open-in-view=false
+
+# --- MongoDB ---
+# authenticate against "admin" since we created only root user:
+spring.data.mongodb.uri=mongodb://shoplite:shoplite@localhost:27017/?authSource=admin
+
+# Web server
+server.port=8080
+spring.data.mongodb.database=shoplite

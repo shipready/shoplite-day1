@@ -1,0 +1,23 @@
+﻿server:
+  port: 8080
+
+spring:
+  application:
+    name: shoplite
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shoplite
+    username: shoplite
+    password: shoplite
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+  data:
+    mongodb:
+      uri: mongodb://shoplite:shoplite@localhost:27017/shoplite?authSource=admin
+
+logging:
+  level:
+    root: INFO
